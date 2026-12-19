@@ -151,6 +151,24 @@ body{font-family:'Inter',system-ui,sans-serif;font-size:16px;line-height:1.6;col
 @media (max-width:560px){#buddy{width:56px;height:56px;right:10px;bottom:10px}#bsay{right:72px;bottom:22px;font-size:10px}}
 @media (prefers-reduced-motion:reduce){.av.wave .arm,.av.wave .hand{animation:none;opacity:1}#buddy .p-toy,#buddy .p-brush .tip{animation:none}}
 @media print{#buddy,#bsay,#flyp{display:none}}
+
+@keyframes slide1{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.marquee{padding-left:0!important;white-space:normal!important}}
+.fpath{display:flex;align-items:stretch;gap:10px;margin:0 0 22px;flex-wrap:wrap}
+.fpath .fp{flex:1 1 200px;background:#0B1F3A;color:#F4F7FB;border-radius:8px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.fpath .fp span{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.16em;color:#FF9A63}
+.fpath .fp b{font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:18px}
+.fpath .fp i{font-style:normal;font-size:13px;color:#9FB6D4}
+.fpath .fp.goal{background:linear-gradient(135deg,#C2410C,#FF9A63);color:#fff}
+.fpath .fp.goal span,.fpath .fp.goal i{color:#FFF1E6}
+.fpath .fa{align-self:center;color:#C2410C;font-size:22px}
+@media (max-width:700px){.fpath .fa{display:none}}
+.fc{box-sizing:border-box;position:relative;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.fc:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(11,31,58,.14)}
+.fc::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:#FF9A63}
+.fc:nth-child(2)::before{background:#2E8B8B}.fc:nth-child(3)::before{background:#6B5B95}.fc:nth-child(4)::before{background:#0B1F3A}
+.fc::after{content:attr(data-n);position:absolute;right:16px;bottom:6px;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:54px;line-height:1;color:rgba(11,31,58,.06);pointer-events:none}
+.fc{--t:attr(data-t)}
 </style>
 
 </head>
@@ -300,9 +318,7 @@ at(4300,finish);
 
 <!-- TICKER -->
 <div aria-hidden="true" style="background:#C2410C;color:#FFFFFF;overflow:hidden;white-space:nowrap;padding:14px 0;font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:.14em;text-transform:uppercase">
-<div class="marquee" style="display:inline-block;animation:slide 45s linear infinite">
-<span style="padding-right:36px">CATIA V5 / NASTRAN / PATRAN / Finite Element Analysis / Jigs and Fixtures / Design for Manufacturing / GD&amp;T / Airbus A330 / Airbus A350 / Dassault Rafale / Structural Inspection / Ground Support Equipment / Siemens NX (learning) /</span><span style="padding-right:36px">CATIA V5 / NASTRAN / PATRAN / Finite Element Analysis / Jigs and Fixtures / Design for Manufacturing / GD&amp;T / Airbus A330 / Airbus A350 / Dassault Rafale / Structural Inspection / Ground Support Equipment / Siemens NX (learning) /</span>
-</div>
+<div class="marquee" style="display:inline-block;padding-left:100%;animation:slide1 40s linear infinite"><span style="padding-right:36px">CATIA V5 / NASTRAN / PATRAN / Finite Element Analysis / Jigs and Fixtures / Design for Manufacturing / GD&amp;T / Airbus A330 / Airbus A350 / Dassault Rafale / Structural Inspection / Ground Support Equipment / Siemens NX (learning) /</span></div>
 </div>
 
 <!-- PATH -->
@@ -529,23 +545,24 @@ at(4300,finish);
 <div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#C2410C;margin-bottom:12px">06 · Where I want to contribute</div>
 <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(30px,4.5vw,46px);line-height:1.1;letter-spacing:-0.01em;margin:0 0 16px">The future of aviation.</h2>
 <p style="margin:0 0 36px;max-width:700px;color:#3C4A5E">These are my research interests and the problems I want to work on next. They are areas I am developing, not claims of expertise.</p>
+<div class="fpath" aria-label="From today to next"><div class="fp"><span>TODAY</span><b>Structures and tooling</b><i>CATIA, jigs and fixtures, inspection</i></div><div class="fa" aria-hidden="true">&rarr;</div><div class="fp"><span>NEXT</span><b>New configurations</b><i>eVTOL and hydrogen integration</i></div><div class="fa" aria-hidden="true">&rarr;</div><div class="fp goal"><span>GOAL</span><b>Sustainable aircraft</b><i>lighter, cleaner, still safe</i></div></div>
 <div style="display:flex;flex-wrap:wrap;gap:16px">
-<div style="flex:1 1 260px;min-width:0;background:#FBF9F4;border:1px solid #D8D2C4;border-radius:6px;padding:24px">
+<div class="fc" data-n="01" data-t="AIR MOBILITY" style="flex:1 1 240px;min-width:0;background:linear-gradient(180deg,#FFFFFF,#FBF9F4);border:1px solid #D8D2C4;border-radius:8px;padding:30px 24px 24px">
 <svg class="ic" width="54" height="54" style="float:right;margin:0 0 8px 12px;color:#0B1F3A" aria-hidden="true"><use href="#ic-evtol"/></svg>
 <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;margin-bottom:8px">Advanced air mobility</div>
 <div style="color:#3C4A5E">eVTOL architecture, structural integration and aircraft development.</div>
 </div>
-<div style="flex:1 1 260px;min-width:0;background:#FBF9F4;border:1px solid #D8D2C4;border-radius:6px;padding:24px">
+<div class="fc" data-n="02" data-t="HYDROGEN" style="flex:1 1 240px;min-width:0;background:linear-gradient(180deg,#FFFFFF,#FBF9F4);border:1px solid #D8D2C4;border-radius:8px;padding:30px 24px 24px">
 <svg class="ic" width="54" height="54" style="float:right;margin:0 0 8px 12px;color:#0B1F3A" aria-hidden="true"><use href="#ic-h2"/></svg>
 <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;margin-bottom:8px">Hydrogen and sustainable aviation</div>
 <div style="color:#3C4A5E">Alternative propulsion integration, aircraft configuration and the structural challenges that come with it.</div>
 </div>
-<div style="flex:1 1 260px;min-width:0;background:#FBF9F4;border:1px solid #D8D2C4;border-radius:6px;padding:24px">
+<div class="fc" data-n="03" data-t="LIGHTWEIGHT" style="flex:1 1 240px;min-width:0;background:linear-gradient(180deg,#FFFFFF,#FBF9F4);border:1px solid #D8D2C4;border-radius:8px;padding:30px 24px 24px">
 <svg class="ic" width="54" height="54" style="float:right;margin:0 0 8px 12px;color:#0B1F3A" aria-hidden="true"><use href="#ic-lattice"/></svg>
 <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;margin-bottom:8px">Lightweight structures</div>
 <div style="color:#3C4A5E">Material optimisation, manufacturing efficiency and design that avoids over-engineering.</div>
 </div>
-<div style="flex:1 1 260px;min-width:0;background:#FBF9F4;border:1px solid #D8D2C4;border-radius:6px;padding:24px">
+<div class="fc" data-n="04" data-t="STRUCTURES" style="flex:1 1 240px;min-width:0;background:linear-gradient(180deg,#FFFFFF,#FBF9F4);border:1px solid #D8D2C4;border-radius:8px;padding:30px 24px 24px">
 <svg class="ic" width="54" height="54" style="float:right;margin:0 0 8px 12px;color:#0B1F3A" aria-hidden="true"><use href="#ic-fatigue"/></svg>
 <div style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:20px;margin-bottom:8px">Advanced structures</div>
 <div style="color:#3C4A5E">Structural sizing, load paths, fatigue and damage tolerance.</div>
@@ -562,7 +579,7 @@ at(4300,finish);
 
 <!-- STUDY -->
 <section id="study" data-stage="5" style="max-width:1160px;margin:0 auto;padding:44px 24px 28px">
-<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#C2410C;margin-bottom:12px">08 · Study and credentials</div>
+<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#C2410C;margin-bottom:12px">07 · Study and credentials</div>
 <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(30px,4.5vw,46px);line-height:1.1;letter-spacing:-0.01em;margin:0 0 16px">Engineering foundation, management layer.</h2>
 <p style="margin:0 0 40px;max-width:700px;color:#3C4A5E">A mechanical engineering degree that taught me how things are designed and built, and an aeronautical management Master's that taught me how aircraft programmes, airlines, airports and people are run.</p>
 
@@ -671,7 +688,7 @@ at(4300,finish);
 </div>
 </section>
 <section id="art" data-stage="7" style="max-width:1160px;margin:0 auto;padding:48px 24px 40px">
-<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#C2410C;margin-bottom:12px">09 · Art</div>
+<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#C2410C;margin-bottom:12px">08 · Art</div>
 <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(30px,4.5vw,46px);line-height:1.1;letter-spacing:-0.01em;margin:0 0 16px">Everything is an art.</h2>
 <p style="margin:0 0 28px;max-width:720px;color:#3C4A5E">Painting, cooking, trekking, crafts and stories. I find art in everything around me.</p>
 <div style="margin-bottom:20px"><svg viewBox="0 0 1100 280" width="100%" role="img" aria-label="Painted landscape with a sun, layered mountain ridges, a sailing ship on the sea and an aircraft contrail" style="display:block;border-radius:6px">
@@ -698,7 +715,7 @@ at(4300,finish);
 <!-- CONTACT -->
 <footer id="contact" data-stage="7" style="background:#0B1F3A;color:#F4F7FB;margin-top:72px">
 <div style="max-width:1160px;margin:0 auto;padding:48px 24px 56px">
-<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#FF9A63;margin-bottom:16px">10 · Let's talk</div>
+<div style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#FF9A63;margin-bottom:16px">09 · Let's talk</div>
 <h2 style="font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:clamp(30px,4.5vw,52px);line-height:1.1;letter-spacing:-0.01em;margin:0 0 20px;max-width:820px">Open to full-time roles as an aircraft design engineer, with a focus on airframe structures.</h2>
 <p style="margin:0 0 32px;color:#C5D2E6;max-width:640px">Based in Bremen, finishing my Master's in March 2027 and available from April 2027. Ready to relocate. If you are building lighter, stronger, more sustainable aircraft, I would like to help.</p>
 <div style="display:flex;flex-wrap:wrap;gap:12px;margin-bottom:56px">
